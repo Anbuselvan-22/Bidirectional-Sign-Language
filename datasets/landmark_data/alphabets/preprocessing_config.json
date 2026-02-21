@@ -1,0 +1,8 @@
+{
+  "target_size": [
+    64,
+    64
+  ],
+  "feature_size": 4096,
+  "num_classes": 26
+}

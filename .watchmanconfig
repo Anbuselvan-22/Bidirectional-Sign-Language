@@ -1,0 +1,9 @@
+{
+  "ignore_dirs": [
+    "datasets",
+    "ai_model/venv",
+    "ai_model/models",
+    "node_modules",
+    ".git"
+  ]
+}

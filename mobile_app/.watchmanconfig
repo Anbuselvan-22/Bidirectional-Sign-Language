@@ -1,0 +1,6 @@
+{
+  "ignore_dirs": [
+    "../datasets",
+    "../ai_model"
+  ]
+}

@@ -1,0 +1,71 @@
+gesture_id,gesture_name,category,description
+1,a,alphabet,Letter A fingerspelling
+2,b,alphabet,Letter B fingerspelling
+3,c,alphabet,Letter C fingerspelling
+4,d,alphabet,Letter D fingerspelling
+5,e,alphabet,Letter E fingerspelling
+6,f,alphabet,Letter F fingerspelling
+7,g,alphabet,Letter G fingerspelling
+8,h,alphabet,Letter H fingerspelling
+9,i,alphabet,Letter I fingerspelling
+10,j,alphabet,Letter J fingerspelling
+11,k,alphabet,Letter K fingerspelling
+12,l,alphabet,Letter L fingerspelling
+13,m,alphabet,Letter M fingerspelling
+14,n,alphabet,Letter N fingerspelling
+15,o,alphabet,Letter O fingerspelling
+16,p,alphabet,Letter P fingerspelling
+17,q,alphabet,Letter Q fingerspelling
+18,r,alphabet,Letter R fingerspelling
+19,s,alphabet,Letter S fingerspelling
+20,t,alphabet,Letter T fingerspelling
+21,u,alphabet,Letter U fingerspelling
+22,v,alphabet,Letter V fingerspelling
+23,w,alphabet,Letter W fingerspelling
+24,x,alphabet,Letter X fingerspelling
+25,y,alphabet,Letter Y fingerspelling
+26,z,alphabet,Letter Z fingerspelling
+27,again,phrase,Repeat or do again
+28,agree,phrase,Agreement or consent
+29,answer,phrase,Provide an answer
+30,attendance,phrase,Mark attendance
+31,book,phrase,Book or reading
+32,break,phrase,Take a break
+33,careful,phrase,Be careful
+34,change,phrase,Make a change
+35,chat,phrase,Conversation
+36,congratulations,phrase,Congratulations
+37,email,phrase,Email communication
+38,file,phrase,File or document
+39,good morning,phrase,Morning greeting
+40,happy birthday,phrase,Birthday wishes
+41,home,phrase,Home or house
+42,how are you,phrase,Greeting question
+43,hungry,phrase,Feeling hungry
+44,i need help,phrase,Request for help
+45,join,phrase,Join or participate
+46,keepsmile,phrase,Keep smiling
+47,meet,phrase,Meeting someone
+48,mistake,phrase,Error or mistake
+49,open,phrase,Open something
+50,opinion,phrase,Personal opinion
+51,pass,phrase,Pass or succeed
+52,please,phrase,Polite request
+53,practice,phrase,Practice or rehearse
+54,pressure,phrase,Pressure or stress
+55,problem,phrase,Problem or issue
+56,questions,phrase,Questions or queries
+57,remember,phrase,Remember or recall
+58,seat,phrase,Seat or sit
+59,shift,phrase,Shift or change
+60,sick,phrase,Feeling sick
+61,stop,phrase,Stop or halt
+62,sun,phrase,Sun or sunny
+63,team,phrase,Team or group
+64,thirsty,phrase,Feeling thirsty
+65,this,phrase,This or that
+66,together,phrase,Together or united
+67,understand,phrase,Understand or comprehend
+68,wait,phrase,Wait or pause
+69,where,phrase,Where or location
+70,write,phrase,Write or writing
