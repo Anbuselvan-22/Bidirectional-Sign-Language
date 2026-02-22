@@ -3,6 +3,26 @@
  * Speech-to-Text engine for converting audio to text in reverse mode
  */
 
+import { Platform } from 'react-native';
+
+declare global {
+  interface Window {
+    SpeechRecognition?: new () => SpeechRecognition;
+    webkitSpeechRecognition?: new () => SpeechRecognition;
+  }
+}
+
+interface SpeechRecognition extends EventTarget {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  start: () => void;
+  stop: () => void;
+  onresult: ((e: any) => void) | null;
+  onerror: ((e: any) => void) | null;
+  onend: (() => void) | null;
+}
+
 export class STTEngine {
   private isListening: boolean = false;
   private isInitialized: boolean = false;
@@ -65,24 +85,39 @@ export class STTEngine {
       this.isListening = true;
       this.partialResults = [];
 
-      console.log('STTEngine: Started listening');
+      // Web: Use Web Speech API
+      if (Platform.OS === 'web' && typeof window !== 'undefined') {
+        const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognitionAPI) {
+          const recognition = new SpeechRecognitionAPI();
+          recognition.continuous = false;
+          recognition.interimResults = true;
+          recognition.lang = this.currentLanguage;
+          recognition.onresult = (e: any) => {
+            const transcript = Array.from(e.results)
+              .map((r: any) => r[0].transcript)
+              .join('');
+            if (transcript && this.onResultCallback) {
+              this.onResultCallback(transcript);
+            }
+          };
+          recognition.onerror = (e: any) => {
+            if (e.error !== 'aborted' && this.onErrorCallback) {
+              this.onErrorCallback(new Error(e.error));
+            }
+            this.stopListening();
+          };
+          recognition.onend = () => this.stopListening();
+          this.recognitionInstance = recognition;
+          recognition.start();
+          return;
+        }
+      }
 
-      // TODO: Start actual speech recognition
-      // Platform-specific implementation:
-      
-      // iOS Example (pseudo-code):
-      // const recognition = new SFSpeechRecognizer(locale: this.currentLanguage);
-      // recognition.startRecording();
-      
-      // Android Example (pseudo-code):
-      // const intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-      // intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, this.currentLanguage);
-      // speechRecognizer.startListening(intent);
-
-      // Placeholder: Simulate recognition after 2 seconds
+      // Fallback: Simulate recognition after 2 seconds
       setTimeout(() => {
         if (this.isListening && this.onResultCallback) {
-          this.onResultCallback('Hello, this is a test');
+          this.onResultCallback('Say something to test (Web Speech API not available)');
           this.stopListening();
         }
       }, 2000);
@@ -106,9 +141,10 @@ export class STTEngine {
     }
 
     try {
-      // TODO: Stop actual speech recognition
-      // this.recognitionInstance?.stop();
-
+      if (this.recognitionInstance?.stop) {
+        this.recognitionInstance.stop();
+      }
+      this.recognitionInstance = null;
       this.isListening = false;
       this.partialResults = [];
       

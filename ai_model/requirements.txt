@@ -1,13 +1,13 @@
 # TensorFlow for Apple Silicon (M1/M2/M3)
-# Note: Requires Python 3.9-3.11 (Python 3.14 not yet supported)
+# Note: TensorFlow 2.13+ supports Apple Silicon natively
 # If you get errors, see PYTHON_VERSION_FIX.md
 
-# For Python 3.9-3.11 on Apple Silicon:
-tensorflow-macos>=2.13.0
-tensorflow-metal>=1.0.0
+# For Python 3.9+ on Apple Silicon:
+tensorflow>=2.13.0
 
-# Alternative: Use regular TensorFlow (slower, but works on any Python)
-# tensorflow>=2.13.0
+# Alternative: Use tensorflow-macos if needed (but usually not necessary now)
+# tensorflow-macos>=2.13.0
+# tensorflow-metal>=1.0.0
 
 # Core dependencies
 mediapipe>=0.10.0

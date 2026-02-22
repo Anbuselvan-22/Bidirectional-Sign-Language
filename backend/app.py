@@ -2,8 +2,13 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional
-import tensorflow as tf
 import numpy as np
+
+try:
+    import tensorflow as tf
+    HAS_TENSORFLOW = True
+except ImportError:
+    HAS_TENSORFLOW = False
 import cv2
 import json
 from pathlib import Path
@@ -33,6 +38,10 @@ config = None
 async def load_model():
     """Load the trained model and configuration"""
     global model, label_map, config
+    
+    if not HAS_TENSORFLOW:
+        print("TensorFlow not installed - prediction endpoints disabled")
+        return
     
     try:
         if MODEL_PATH.exists():

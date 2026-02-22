@@ -4,6 +4,7 @@
     "slug": "signbridge",
     "version": "1.0.0",
     "orientation": "portrait",
+    "platforms": ["android", "web"],
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "splash": {
@@ -11,30 +12,14 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
-    "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.signbridge.app",
-      "infoPlist": {
-        "NSCameraUsageDescription": "SignBridge needs camera access to recognize sign language gestures.",
-        "NSMicrophoneUsageDescription": "SignBridge needs microphone access for speech-to-text in reverse mode."
-      }
-    },
+    "assetBundlePatterns": ["**/*"],
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
       "package": "com.signbridge.app",
-      "permissions": [
-        "CAMERA",
-        "RECORD_AUDIO"
-      ]
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
+      "permissions": ["CAMERA", "RECORD_AUDIO"]
     },
     "plugins": [
       [

@@ -1,23 +1,47 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import { colors, typography, spacing, borderRadius } from '../theme';
 import { Camera, CameraType } from 'expo-camera';
+
+export interface CameraViewHandle {
+  captureAsync: () => Promise<string | null>;
+}
 
 interface CameraViewProps {
   onFrameCapture?: (imageData: any) => void;
   showHandIndicator?: boolean;
   isActive?: boolean;
+  onCapturePress?: () => void;
 }
 
-export default function CameraView({ 
+const CameraView = forwardRef<CameraViewHandle, CameraViewProps>(function CameraView({ 
   onFrameCapture, 
   showHandIndicator = true,
-  isActive = true 
-}: CameraViewProps) {
+  isActive = true,
+  onCapturePress,
+}: CameraViewProps, ref) {
   const [hasPermission, setHasPermission] = useState<boolean | null>(null);
   const [isCameraReady, setIsCameraReady] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const cameraRef = useRef<Camera>(null);
   const frameIntervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  useImperativeHandle(ref, () => ({
+    captureAsync: async () => {
+      if (!cameraRef.current || !isCameraReady) return null;
+      try {
+        const photo = await cameraRef.current.takePictureAsync({
+          quality: 0.6,
+          base64: false,
+          skipProcessing: true,
+        });
+        return photo?.uri ?? null;
+      } catch (e) {
+        console.error('Capture failed:', e);
+        return null;
+      }
+    },
+  }), [isCameraReady]);
 
   useEffect(() => {
     requestCameraPermission();
@@ -160,10 +184,18 @@ export default function CameraView({
             {isPaused ? '▶ Resume' : '⏸ Pause'}
           </Text>
         </TouchableOpacity>
+        {onCapturePress && (
+          <TouchableOpacity
+            style={[styles.controlButton, styles.detectButton]}
+            onPress={onCapturePress}
+          >
+            <Text style={styles.controlButtonText}> Detect</Text>
+          </TouchableOpacity>
+        )}
       </View>
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   container: {
@@ -183,14 +215,14 @@ const styles = StyleSheet.create({
   },
   handIndicator: {
     borderWidth: 2,
-    borderColor: 'rgba(0, 122, 255, 0.5)',
-    borderRadius: 10,
-    padding: 20,
-    backgroundColor: 'rgba(0, 0, 0, 0.3)',
+    borderColor: 'rgba(99, 102, 241, 0.5)',
+    borderRadius: borderRadius.lg,
+    padding: spacing.lg,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   indicatorText: {
-    color: 'white',
-    fontSize: 16,
+    ...typography.body,
+    color: colors.text,
     fontWeight: '500',
   },
   loadingContainer: {
@@ -212,7 +244,7 @@ const styles = StyleSheet.create({
     gap: 15,
   },
   controlButton: {
-    backgroundColor: '#007AFF',
+    backgroundColor: colors.primary,
     paddingHorizontal: 30,
     paddingVertical: 12,
     borderRadius: 25,
@@ -220,7 +252,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   controlButtonActive: {
-    backgroundColor: '#34C759',
+    backgroundColor: colors.success,
+  },
+  detectButton: {
+    backgroundColor: colors.accent,
   },
   controlButtonText: {
     color: 'white',
@@ -245,7 +280,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   retryButton: {
-    backgroundColor: '#007AFF',
+    backgroundColor: colors.primary,
     paddingHorizontal: 30,
     paddingVertical: 12,
     borderRadius: 8,
@@ -257,3 +292,4 @@ const styles = StyleSheet.create({
   },
 });
 
+export default CameraView;

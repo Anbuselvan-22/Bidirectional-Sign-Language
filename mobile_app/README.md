@@ -14,11 +14,18 @@ npm install
 npm start
 ```
 
-3. Run on device/emulator:
+3. Run the app:
 ```bash
-npm run android  # For Android
-npm run ios      # For iOS
+npm run android    # Android device/emulator (requires Android Studio)
+npm run web        # Browser (no Android SDK needed)
 ```
+
+4. Build Android APK (requires [Expo account](https://expo.dev)):
+```bash
+npm run build:apk
+```
+
+**Having issues?** See [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 
 ## Project Structure
 
@@ -48,10 +55,14 @@ Run tests in watch mode:
 npm run test:watch
 ```
 
-## Building
+## Building (Android only)
 
-Build for production:
+Build APK for distribution:
 ```bash
-expo build:android
-expo build:ios
+npm run build:apk
+```
+
+Build production AAB (Play Store):
+```bash
+npm run build
 ```
